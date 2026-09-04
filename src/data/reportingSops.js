@@ -1,0 +1,201 @@
+export const reportingSops = [
+  {
+    id: 'rep-daily-reporting-process',
+    title: 'Daily Reporting Process',
+    department: 'Operations',
+    category: 'Reporting Processes',
+    owner: 'Reporting Lead',
+    purpose: 'Compile and distribute standardized daily operational summaries covering volume, delivery rates, and incidents.',
+    scope: 'All active clients and internal departments.',
+    prerequisites: ['Automated ETL Pipeline Data Ingestion'],
+    flow: ['Harvest 24h Data', 'Aggregate Metrics', 'Format Report', 'Publish Daily Digest'],
+    procedure: [
+      { step: 1, title: 'Data Aggregation', role: 'Reporting Analyst', desc: 'Pull 24-hour dispatch metrics across all ESPs at 06:00 UTC daily.' },
+      { step: 2, title: 'Digest Distribution', role: 'Reporting Lead', desc: 'Publish standardized Daily Report digest to CSM and Operations dashboards.' }
+    ],
+    checklist: ['24h volume aggregated', 'Delivery rate calculated', 'Bounce & complaint rates documented', 'Published by 08:00 UTC'],
+    notes: ['Automate ETL data pulls to eliminate manual spreadsheet entries.'],
+    exceptions: ['Weekend reports published on Monday morning.'],
+    commonIssues: [{ issue: 'Missing ESP reporting API payload', solution: 'Run manual API fetch script to complete daily aggregate.' }],
+    escalation: ['Data Missing', 'Run Manual API', 'Republish Report', 'Reporting Analyst', 'Reporting Lead', 'Published', 'Logged'],
+    related: ['rep-weekly-reporting-process', 'rep-kpi-reporting'],
+    lastUpdated: '2026-08-01',
+    version: 'v2.0'
+  },
+  {
+    id: 'rep-weekly-reporting-process',
+    title: 'Weekly Reporting Process',
+    department: 'Operations',
+    category: 'Reporting Processes',
+    owner: 'Reporting Lead',
+    purpose: 'Compile comprehensive weekly strategic reports analyzing volume trends, ISP reputation, and client performance.',
+    scope: 'All client accounts and executive leadership.',
+    prerequisites: ['Daily Aggregate Data Logs'],
+    flow: ['Consolidate 7-Day Metrics', 'Perform Trend Analysis', 'Generate PDF Summary', 'Deliver to Stakeholders'],
+    procedure: [
+      { step: 1, title: '7-Day Trend Analysis', role: 'Reporting Analyst', desc: 'Analyze week-over-week growth in send volume, open rate, CTR, and deliverability.' }
+    ],
+    checklist: ['7-day volume totals verified', 'Week-over-week trends calculated', 'Top performing campaigns highlighted', 'Delivered by Monday 12:00 UTC'],
+    notes: ['Include visual trend charts for executive readability.'],
+    exceptions: ['Monthly client QBR weeks.'],
+    commonIssues: [{ issue: 'Discrepancy in weekly total vs daily sums', solution: 'Audit time zone boundaries on weekly database queries.' }],
+    escalation: ['Discrepancy', 'Audit Boundaries', 'Re-run ETL', 'Reporting Analyst', 'Reporting Lead', 'Delivered', 'Logged'],
+    related: ['rep-daily-reporting-process', 'rep-performance-reporting'],
+    lastUpdated: '2026-08-02',
+    version: 'v2.1'
+  },
+  {
+    id: 'rep-campaign-reporting',
+    title: 'Campaign Reporting',
+    department: 'Operations',
+    category: 'Reporting Processes',
+    owner: 'Reporting Analyst',
+    purpose: 'Generate granular post-dispatch performance reports for individual email campaigns.',
+    scope: 'All completed single and recurring campaigns.',
+    prerequisites: ['Campaign Dispatch ID'],
+    flow: ['Export ESP Campaign Stats', 'Calculate Conversion Metrics', 'Format Campaign Card', 'Archive & Deliver'],
+    procedure: [
+      { step: 1, title: 'Export Metrics', role: 'Reporting Tech', desc: 'Export Sent, Delivered, Opens, Clicks, Unsubscribes, and Bounces 24h post-send.' }
+    ],
+    checklist: ['Sent & Delivered counts verified', 'Unique Opens & Clicks recorded', 'Unsubscribes & Bounces logged', 'Delivered to CSM'],
+    notes: ['Final campaign stats lock 72 hours post-launch.'],
+    exceptions: ['Trigger campaigns reported on monthly aggregate basis.'],
+    commonIssues: [{ issue: 'Unsynchronized conversion tracking', solution: 'Sync offer conversion postbacks with campaign report ID.' }],
+    escalation: ['Tracking Desync', 'Sync Postback ID', 'Update Report', 'Reporting Tech', 'Reporting Lead', 'Updated', 'Logged'],
+    related: ['rep-daily-reporting-process', 'post-campaign-completion'],
+    lastUpdated: '2026-08-03',
+    version: 'v2.0'
+  },
+  {
+    id: 'rep-esp-performance-reporting',
+    title: 'ESP Performance Reporting',
+    department: 'Operations',
+    category: 'Reporting Processes',
+    owner: 'Reporting Lead',
+    purpose: 'Evaluate throughput, uptime, API latency, and deliverability across all 8 supported ESP platforms.',
+    scope: 'Ongage, Netcore, SendGrid, Maropost, Mailkit, MailerSend, ValueFirst, InboxRoad.',
+    prerequisites: ['ESP API Analytics Logs'],
+    flow: ['Pull ESP Delivery Logs', 'Compare Benchmarks', 'Generate Platform Rank', 'Publish ESP Report'],
+    procedure: [
+      { step: 1, title: 'Cross-ESP Benchmark', role: 'Reporting Analyst', desc: 'Compare delivery rate, send speed, and complaint rates across ESP vendors.' }
+    ],
+    checklist: ['All 8 ESP platforms evaluated', 'API uptime calculated', 'Cost per thousand (CPM) efficiency logged'],
+    notes: ['Use ESP performance reports to guide routing decisions for high-volume dispatches.'],
+    exceptions: ['Newly onboarded ESP platforms in trial phase.'],
+    commonIssues: [{ issue: 'ESP API rate limit during report pull', solution: 'Schedule ETL jobs during off-peak hours (02:00 UTC).' }],
+    escalation: ['API Rate Limit', 'Reschedule Job', 'Fetch Data', 'Reporting Analyst', 'Reporting Lead', 'Published', 'Logged'],
+    related: ['ops-esp-processes', 'rep-deliverability-reporting'],
+    lastUpdated: '2026-08-04',
+    version: 'v2.2'
+  },
+  {
+    id: 'rep-deliverability-reporting',
+    title: 'Deliverability Reporting',
+    department: 'Operations',
+    category: 'Reporting Processes',
+    owner: 'Deliverability Analyst',
+    purpose: 'Report on domain health, IP reputation scores, ISP inbox placement rates, and blacklist status.',
+    scope: 'All active sending domains and IPs.',
+    prerequisites: ['Google Postmaster Tools, SNDS, Blacklist Feeds'],
+    flow: ['Harvest Reputation Feeds', 'Aggregate ISP Placement Data', 'Highlight Risk Areas', 'Deliver to Deliverability Team'],
+    procedure: [
+      { step: 1, title: 'Reputation Harvest', role: 'Deliverability Analyst', desc: 'Compile GPT domain ratings, SNDS spam complaint rates, and seed inbox placement stats.' }
+    ],
+    checklist: ['GPT domain reputation scores compiled', 'SNDS complaint rates logged', 'Blacklist check clean', 'Delivered to Deliverability Manager'],
+    notes: ['Deliverability reporting MUST highlight any domain scoring below High.'],
+    exceptions: ['Deactivated domains.'],
+    commonIssues: [{ issue: 'Missing Postmaster data due to low daily volume', solution: 'Note insufficient volume in report notes.' }],
+    escalation: ['Low Score Alert', 'Flag Domain', 'Notify Manager', 'Deliverability Analyst', 'Deliverability Manager', 'Audited', 'Logged'],
+    related: ['deliv-domain-reputation', 'deliv-ip-reputation'],
+    lastUpdated: '2026-08-05',
+    version: 'v2.3'
+  },
+  {
+    id: 'rep-volume-reporting',
+    title: 'Volume Reporting',
+    department: 'Operations',
+    category: 'Reporting Processes',
+    owner: 'Reporting Analyst',
+    purpose: 'Track total email volume dispatched by client, department, vertical, and ESP platform.',
+    scope: 'All operational dispatches.',
+    prerequisites: ['Master Dispatch DB Logs'],
+    flow: ['Query Dispatch Records', 'Group by Client & ESP', 'Calculate Capacity Utilization', 'Publish Volume Digest'],
+    procedure: [
+      { step: 1, title: 'Volume Aggregation', role: 'Reporting Analyst', desc: 'Sum total sent emails for daily, weekly, monthly, and YTD windows.' }
+    ],
+    checklist: ['Volume grouped by client', 'Volume grouped by ESP', 'Contract cap utilization calculated'],
+    notes: ['Flag accounts approaching 90% monthly contract volume cap.'],
+    exceptions: ['Internal test volume.'],
+    commonIssues: [{ issue: 'Double-counting re-sent emails', solution: 'Deduplicate campaign ID dispatches in SQL query.' }],
+    escalation: ['Query Error', 'Fix SQL Join', 'Re-run Query', 'Reporting Analyst', 'Reporting Lead', 'Published', 'Logged'],
+    related: ['rep-daily-reporting-process', 'rep-kpi-reporting'],
+    lastUpdated: '2026-08-06',
+    version: 'v2.0'
+  },
+  {
+    id: 'rep-performance-reporting',
+    title: 'Performance Reporting',
+    department: 'Operations',
+    category: 'Reporting Processes',
+    owner: 'Reporting Lead',
+    purpose: 'Analyze marketing performance metrics including Open Rates, Click Rates, Conversions, and Revenue per Mille (RPM).',
+    scope: 'All marketing email campaigns.',
+    prerequisites: ['Conversion Data Feed'],
+    flow: ['Merge Dispatch & Conversion Data', 'Calculate eCPM & RPM', 'Evaluate Creative Rankings', 'Deliver Performance Brief'],
+    procedure: [
+      { step: 1, title: 'Performance Calculation', role: 'Reporting Analyst', desc: 'Calculate RPM: (Total Revenue / Total Sent) * 1000.' }
+    ],
+    checklist: ['eCPM / RPM calculated', 'Top performing creatives identified', 'Low performing offers flagged'],
+    notes: ['Share performance insights with CSM team to optimize future campaign briefs.'],
+    exceptions: ['Non-monetized transactional emails.'],
+    commonIssues: [{ issue: 'Delayed conversion data postback', solution: 'Re-run performance calculation 48 hours post-send.' }],
+    escalation: ['Postback Delay', 'Re-fetch Conversion', 'Update Report', 'Reporting Analyst', 'Reporting Lead', 'Delivered', 'Logged'],
+    related: ['rep-campaign-reporting', 'rep-weekly-reporting-process'],
+    lastUpdated: '2026-08-07',
+    version: 'v2.1'
+  },
+  {
+    id: 'rep-issue-reporting',
+    title: 'Issue Reporting',
+    department: 'Operations',
+    category: 'Reporting Processes',
+    owner: 'Operations Lead',
+    purpose: 'Log, track, and analyze root cause analysis (RCA) reports for operational incidents and SLA breaches.',
+    scope: 'All Sev 1, Sev 2, and Sev 3 incidents.',
+    prerequisites: ['Incident Ticket Log'],
+    flow: ['Compile Incident Logs', 'Analyze Root Causes', 'Calculate Mean Time to Resolution (MTTR)', 'Publish Incident Summary'],
+    procedure: [
+      { step: 1, title: 'RCA Aggregation', role: 'Ops Analyst', desc: 'Extract incident category, resolution time, root cause, and preventive actions.' }
+    ],
+    checklist: ['Incident count by severity logged', 'MTTR calculated', 'Preventive action items verified'],
+    notes: ['Review issue report in bi-weekly operational governance meetings.'],
+    exceptions: ['Minor non-impacting warnings.'],
+    commonIssues: [{ issue: 'Unclosed incident tickets missing RCA', solution: 'Enforce mandatory RCA document attachment before closing tickets.' }],
+    escalation: ['RCA Missing', 'Request RCA', 'Attach to Ticket', 'Ops Analyst', 'Ops Director', 'Published', 'Logged'],
+    related: ['ops-escalation-process', 'csm-client-escalation'],
+    lastUpdated: '2026-08-08',
+    version: 'v2.2'
+  },
+  {
+    id: 'rep-kpi-reporting',
+    title: 'KPI Reporting',
+    department: 'Operations',
+    category: 'Reporting Processes',
+    owner: 'Operations Lead',
+    purpose: 'Track executive Key Performance Indicators (KPIs) across CSM, Deliverability, and Operations departments.',
+    scope: 'Organization-wide executive reporting.',
+    prerequisites: ['All Department Data Feeds'],
+    flow: ['Collect KPI Metrics', 'Calculate SLA Compliance', 'Generate Executive Scorecard', 'Present to Leadership'],
+    procedure: [
+      { step: 1, title: 'Scorecard Assembly', role: 'Reporting Lead', desc: 'Compile: Delivery SLA (>=98%), Pre-Send QA Accuracy (100%), Campaign On-Time Rate (>=99%), Client Satisfaction Score.' }
+    ],
+    checklist: ['Delivery SLA % calculated', 'Pre-Send QA accuracy % verified', 'On-time launch % calculated', 'Executive Scorecard published'],
+    notes: ['KPI reports are presented monthly to executive team.'],
+    exceptions: ['None.'],
+    commonIssues: [{ issue: 'Incomplete department feed', solution: 'Pull missing department SLA metrics directly from department leads.' }],
+    escalation: ['Feed Missing', 'Request SLA Data', 'Assemble Scorecard', 'Reporting Lead', 'VP Operations', 'Presented', 'Logged'],
+    related: ['rep-daily-reporting-process', 'rep-weekly-reporting-process'],
+    lastUpdated: '2026-08-09',
+    version: 'v2.5'
+  }
+];
