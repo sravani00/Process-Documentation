@@ -878,55 +878,7 @@ export function SOPDetail({ currentDept, sop, onSelectSop }) {
         </div>
       </section>
 
-      {/* 5. DELIVERABILITY & COMPLIANCE SPECIFICATIONS */}
-      <section style={{ marginBottom: '36px' }}>
-        <div style={{
-          background: 'var(--bg-secondary)',
-          border: '1px solid var(--border-color)',
-          borderRadius: '16px',
-          padding: '28px 24px'
-        }}>
-          <div style={{ marginBottom: '20px' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#059669' }}>
-              TECHNICAL STANDARDS
-            </span>
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '2px' }}>
-              Deliverability & Compliance Quality Matrix
-            </h2>
-            <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', marginTop: '4px' }}>
-              Mandatory DNS authentication and sending threshold specifications required for all campaigns.
-            </p>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px' }}>
-            <div style={{ background: 'var(--bg-tertiary)', border: '1px solid var(--border-color)', borderRadius: '12px', padding: '16px' }}>
-              <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#2563eb' }}>SPF Authentication</div>
-              <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '4px' }}>v=spf1 include:... ~all</div>
-              <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px' }}>Strict SPF record authorization on all active sending subdomains.</p>
-            </div>
-
-            <div style={{ background: 'var(--bg-tertiary)', border: '1px solid var(--border-color)', borderRadius: '12px', padding: '16px' }}>
-              <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#7c3aed' }}>DKIM Signature</div>
-              <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '4px' }}>2048-Bit RSA Keys</div>
-              <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px' }}>Cryptographic signature alignment matching the From header domain.</p>
-            </div>
-
-            <div style={{ background: 'var(--bg-tertiary)', border: '1px solid var(--border-color)', borderRadius: '12px', padding: '16px' }}>
-              <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#059669' }}>DMARC Policy</div>
-              <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '4px' }}>p=quarantine / reject</div>
-              <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px' }}>Enforced DMARC policy protecting domain identity & Google/Yahoo rules.</p>
-            </div>
-
-            <div style={{ background: 'var(--bg-tertiary)', border: '1px solid var(--border-color)', borderRadius: '12px', padding: '16px' }}>
-              <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#d97706' }}>1-Click Unsubscribe</div>
-              <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '4px' }}>RFC-8058 Header</div>
-              <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px' }}>Native 1-click unsubscribe header supporting instant consumer opt-out.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. LAUNCH SIGN-OFF CHECKLIST */}
+      {/* 5. LAUNCH SIGN-OFF CHECKLIST */}
       <section id="section-checklist">
         <div style={{
           background: 'var(--bg-secondary)',

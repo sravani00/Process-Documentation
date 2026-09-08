@@ -37,8 +37,28 @@ export function WarmupServicesModule({ onSelectSop, onNavigateDeliverability }) 
   // Discovery Questionnaire collapsible state
   const [openDiscovery, setOpenDiscovery] = useState({ 1: false, 2: false, 3: false, 4: false, 5: false })
 
+  const allDiscoveryOpen = Object.values(openDiscovery).every(Boolean)
+  const allStepsOpen = Object.values(openSteps).every(Boolean)
+  const allGlobalOpen = allDiscoveryOpen && allStepsOpen
+
   const toggleDiscovery = (id) => {
     setOpenDiscovery(prev => ({ ...prev, [id]: !prev[id] }))
+  }
+
+  const toggleAllDiscovery = () => {
+    const nextState = !allDiscoveryOpen
+    setOpenDiscovery({ 1: nextState, 2: nextState, 3: nextState, 4: nextState, 5: nextState })
+  }
+
+  const toggleAllSteps = () => {
+    const nextState = !allStepsOpen
+    setOpenSteps({ 1: nextState, 2: nextState, 3: nextState, 4: nextState, 5: nextState })
+  }
+
+  const toggleAllGlobal = () => {
+    const nextState = !allGlobalOpen
+    setOpenDiscovery({ 1: nextState, 2: nextState, 3: nextState, 4: nextState, 5: nextState })
+    setOpenSteps({ 1: nextState, 2: nextState, 3: nextState, 4: nextState, 5: nextState })
   }
 
   // Price Calculation
@@ -155,6 +175,26 @@ export function WarmupServicesModule({ onSelectSop, onNavigateDeliverability }) 
           >
             <Layers size={16} color="#ea580c" />
             <span>How It Works (5 Steps)</span>
+          </button>
+
+          <button
+            onClick={toggleAllGlobal}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '12px 20px',
+              background: 'var(--bg-secondary)',
+              color: 'var(--text-main)',
+              border: '1px solid var(--border-color)',
+              borderRadius: '8px',
+              fontWeight: 700,
+              fontSize: '0.9rem',
+              cursor: 'pointer'
+            }}
+          >
+            <Layers size={16} color="#ea580c" />
+            <span>{allGlobalOpen ? 'Collapse All Sections' : 'Expand All Sections'}</span>
           </button>
         </div>
 
@@ -317,26 +357,48 @@ export function WarmupServicesModule({ onSelectSop, onNavigateDeliverability }) 
 
       {/* 4. DISCOVERY QUESTIONNAIRE */}
       <section id="section-discovery" style={{ marginBottom: '36px' }}>
-        <div style={{ marginBottom: '16px' }}>
-          <div style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px',
-            fontSize: '0.72rem',
-            fontWeight: 800,
-            textTransform: 'uppercase',
-            color: '#ea580c',
-            letterSpacing: '0.06em',
-            marginBottom: '4px'
-          }}>
-            Discovery Framework
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
+          <div>
+            <div style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              fontSize: '0.72rem',
+              fontWeight: 800,
+              textTransform: 'uppercase',
+              color: '#ea580c',
+              letterSpacing: '0.06em',
+              marginBottom: '4px'
+            }}>
+              Discovery Framework
+            </div>
+            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 6px 0' }}>
+              Discovery Questionnaire
+            </h2>
+            <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', margin: 0 }}>
+              The goal of discovery is to understand the customer’s reputation problem, sending setup, and the number of domains that need support.
+            </p>
           </div>
-          <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 6px 0' }}>
-            Discovery Questionnaire
-          </h2>
-          <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', margin: 0 }}>
-            The goal of discovery is to understand the customer’s reputation problem, sending setup, and the number of domains that need support.
-          </p>
+
+          <button
+            onClick={toggleAllDiscovery}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              background: 'var(--bg-secondary)',
+              border: '1px solid var(--border-color)',
+              borderRadius: '8px',
+              padding: '8px 14px',
+              fontSize: '0.8rem',
+              fontWeight: 700,
+              color: 'var(--text-main)',
+              cursor: 'pointer'
+            }}
+          >
+            {allDiscoveryOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+            <span>{allDiscoveryOpen ? 'Collapse All Questions' : 'Expand All Questions'}</span>
+          </button>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -709,13 +771,35 @@ export function WarmupServicesModule({ onSelectSop, onNavigateDeliverability }) 
 
       {/* 5. HOW IT WORKS (5 STEPS) */}
       <section id="section-how-it-works" style={{ marginBottom: '36px' }}>
-        <div style={{ marginBottom: '16px' }}>
-          <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '4px' }}>
-            How It Works — The Onboarding Process
-          </h2>
-          <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>
-            What happens after you purchase: a structured 5-step implementation workflow.
-          </p>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
+          <div>
+            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '4px' }}>
+              How It Works — The Onboarding Process
+            </h2>
+            <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', margin: 0 }}>
+              What happens after you purchase: a structured 5-step implementation workflow.
+            </p>
+          </div>
+
+          <button
+            onClick={toggleAllSteps}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              background: 'var(--bg-secondary)',
+              border: '1px solid var(--border-color)',
+              borderRadius: '8px',
+              padding: '8px 14px',
+              fontSize: '0.8rem',
+              fontWeight: 700,
+              color: 'var(--text-main)',
+              cursor: 'pointer'
+            }}
+          >
+            {allStepsOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+            <span>{allStepsOpen ? 'Collapse All Steps' : 'Expand All Steps'}</span>
+          </button>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '16px' }}>
